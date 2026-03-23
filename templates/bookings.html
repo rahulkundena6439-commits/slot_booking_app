@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Booked Slots</h2>
+
+<table>
+<tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Slot</th>
+    <th>Date</th>
+</tr>
+
+{% for b in bookings %}
+<tr>
+    <td>{{ b.name }}</td>
+    <td>{{ b.email }}</td>
+    <td>{{ b.slot_time }}</td>
+    <td>{{ b.slot_date }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

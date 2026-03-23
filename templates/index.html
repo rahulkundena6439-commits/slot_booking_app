@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Available Slots</h2>
+<h3>Total Bookings: {{ count.total }}</h3>
+
+<div class="grid">
+{% for slot in slots %}
+    <div class="card">
+        <h3>{{ slot.slot_time }}</h3>
+        <p>{{ slot.slot_date }}</p>
+
+        {% if slot.is_disabled %}
+            <button class="booked" disabled>Booked</button>
+        {% else %}
+            <a href="/book/{{ slot.id }}">
+                <button>Book Now</button>
+            </a>
+        {% endif %}
+    </div>
+{% endfor %}
+</div>
+
+{% endblock %}
